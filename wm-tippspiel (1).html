@@ -1,0 +1,1011 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap');
+
+.wmt {
+  --night: #0A1F1C;
+  --pitch: #14342B;
+  --pitch-light: #1B4332;
+  --chalk: #F4F1E8;
+  --floodlight: #FFC857;
+  --scoreboard: #E63946;
+  --muted: rgba(244,241,232,0.55);
+  --line: rgba(244,241,232,0.14);
+
+  background: var(--night);
+  color: var(--chalk);
+  font-family: 'Work Sans', sans-serif;
+  min-height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+}
+
+.wmt * { box-sizing: border-box; }
+
+.wmt-turf {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 90px);
+  pointer-events: none;
+}
+
+.wmt-inner { position: relative; z-index: 1; padding: 28px 24px 40px; }
+
+.wmt-header {
+  text-align: center;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+
+.wmt-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--floodlight);
+  text-transform: uppercase;
+}
+
+.wmt-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(30px, 6vw, 46px);
+  letter-spacing: 1px;
+  margin: 4px 0 2px;
+  line-height: 1;
+}
+
+.wmt-sub { color: var(--muted); font-size: 13px; }
+
+.wmt-ticker {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--pitch);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+}
+
+.wmt-ticker .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--floodlight);
+  box-shadow: 0 0 8px var(--floodlight);
+  animation: wmt-pulse 1.6s infinite;
+}
+
+@keyframes wmt-pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+.wmt-name-row {
+  display: flex; gap: 10px; align-items: center; justify-content: center;
+  margin-bottom: 20px; flex-wrap: wrap;
+}
+
+.wmt-name-row label { font-size: 13px; color: var(--muted); }
+
+.wmt-input {
+  background: var(--pitch);
+  border: 1px solid var(--line);
+  color: var(--chalk);
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 14px;
+  outline: none;
+}
+.wmt-input:focus { border-color: var(--floodlight); }
+
+.wmt-tabs {
+  display: flex; gap: 4px; justify-content: center;
+  margin-bottom: 22px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+}
+
+.wmt-tab {
+  background: transparent; border: none; color: var(--muted);
+  font-family: 'Space Mono', monospace;
+  font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+  padding: 10px 16px; cursor: pointer; position: relative;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s;
+}
+.wmt-tab:hover { color: var(--chalk); }
+.wmt-tab.active { color: var(--floodlight); border-bottom-color: var(--floodlight); }
+
+.wmt-panel { display: none; }
+.wmt-panel.active { display: block; animation: wmt-fade 0.25s ease; }
+@keyframes wmt-fade { from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:translateY(0)} }
+
+.wmt-card {
+  background: var(--pitch);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.wmt-match-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+}
+
+.wmt-teams { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; flex: 1; min-width: 180px; }
+.wmt-team { flex: 1; text-align: right; }
+.wmt-team.away { text-align: left; }
+.wmt-vs { color: var(--muted); font-family: 'Space Mono', monospace; font-size: 11px; }
+
+.wmt-meta { font-size: 11px; color: var(--muted); font-family: 'Space Mono', monospace; margin-top: 3px; }
+
+.wmt-score-entry { display: flex; align-items: center; gap: 8px; }
+
+.wmt-digit {
+  width: 44px; height: 52px;
+  background: var(--night);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--floodlight);
+  font-family: 'Space Mono', monospace;
+  font-size: 22px; font-weight: 700;
+  text-align: center;
+  outline: none;
+  -moz-appearance: textfield;
+}
+.wmt-digit::-webkit-outer-spin-button, .wmt-digit::-webkit-inner-spin-button { -webkit-appearance: none; margin:0; }
+.wmt-digit:focus { border-color: var(--floodlight); box-shadow: 0 0 0 2px rgba(255,200,87,0.25); }
+.wmt-digit:disabled { opacity: 0.4; }
+
+.wmt-colon { color: var(--muted); font-family: 'Space Mono', monospace; font-size: 18px; }
+
+.wmt-badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--muted);
+}
+.wmt-badge.done { color: var(--night); background: var(--floodlight); border-color: var(--floodlight); }
+.wmt-badge.live { color: var(--scoreboard); border-color: var(--scoreboard); }
+
+.wmt-btn {
+  background: var(--floodlight);
+  color: var(--night);
+  border: none;
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 11px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.15s;
+}
+.wmt-btn:hover { transform: translateY(-1px); }
+.wmt-btn:active { transform: translateY(0); }
+.wmt-btn:disabled { opacity: 0.4; cursor: not-allowed; transform:none; }
+
+.wmt-btn.ghost {
+  background: transparent; color: var(--chalk); border: 1px solid var(--line);
+}
+
+.wmt-form-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;
+}
+@media (max-width: 480px) { .wmt-form-grid { grid-template-columns: 1fr; } }
+
+.wmt-empty {
+  text-align: center; color: var(--muted); padding: 30px 10px; font-size: 14px;
+}
+
+.wmt-table { width: 100%; border-collapse: collapse; font-family: 'Space Mono', monospace; font-size: 13px; }
+.wmt-table th { text-align: left; color: var(--muted); font-weight: 400; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.wmt-table td { padding: 10px; border-bottom: 1px solid var(--line); }
+.wmt-table tr:last-child td { border-bottom: none; }
+.wmt-rank { color: var(--floodlight); font-weight: 700; width: 30px; }
+.wmt-rank.gold { color: var(--floodlight); }
+.wmt-leader-row td { background: rgba(255,200,87,0.06); }
+
+.wmt-crown { font-size: 15px; margin-right: 4px; }
+
+.wmt-legend {
+  display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px;
+  font-size: 11px; color: var(--muted); font-family: 'Space Mono', monospace;
+}
+.wmt-legend span b { color: var(--chalk); }
+
+.wmt-toast {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--chalk); color: var(--night); font-size: 13px; font-weight: 600;
+  padding: 10px 18px; border-radius: 8px; opacity: 0; transition: all 0.25s; pointer-events: none;
+  z-index: 50;
+}
+.wmt-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.wmt-remove {
+  background: none; border: none; color: var(--muted); cursor: pointer; font-size: 16px; line-height: 1;
+}
+.wmt-remove:hover { color: var(--scoreboard); }
+
+.wmt-spinner {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid var(--line); border-top-color: var(--floodlight);
+  animation: wmt-spin 0.7s linear infinite; display: inline-block; vertical-align: middle;
+}
+@keyframes wmt-spin { to { transform: rotate(360deg); } }
+
+.wmt-gate {
+  position: relative;
+  z-index: 2;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+.wmt-gate-card {
+  max-width: 320px;
+  width: 100%;
+  text-align: center;
+  background: var(--pitch);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 30px 24px;
+}
+
+.wmt-stage-heading {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--floodlight);
+  margin: 22px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.wmt-stage-heading:first-child { margin-top: 0; }
+
+.wmt-tips-mini {
+  margin-top: 10px;
+  border-top: 1px dashed var(--line);
+  padding-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 6px 14px;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+}
+.wmt-tips-mini .row { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); }
+.wmt-tips-mini .row b { color: var(--chalk); font-weight: 400; }
+.wmt-tips-mini .row .pts { color: var(--floodlight); }
+</style>
+
+<div class="wmt" id="wmt-root">
+  <div class="wmt-turf"></div>
+
+
+  <div class="wmt-gate" id="wmt-gate">
+    <div class="wmt-gate-card">
+      <div class="wmt-eyebrow">Zugang</div>
+      <div class="wmt-title" style="font-size:26px;">GESCHÜTZTER BEREICH</div>
+      <p class="wmt-sub" style="margin:10px 0 16px;">Bitte Passwort eingeben, um zur Tipprunde zu gelangen.</p>
+      <input class="wmt-input" id="wmt-gate-input" type="password" placeholder="Passwort" style="width:100%; text-align:center;" />
+      <div id="wmt-gate-error" style="color:var(--scoreboard); font-size:12px; margin-top:8px; min-height:16px;"></div>
+      <button class="wmt-btn" id="wmt-gate-btn" style="margin-top:10px; width:100%;">Bestätigen</button>
+    </div>
+  </div>
+
+  <div class="wmt-gate" id="wmt-setup" style="display:none;">
+    <div class="wmt-gate-card">
+      <div class="wmt-eyebrow">Einmalige Einrichtung</div>
+      <div class="wmt-title" style="font-size:20px;">GEMEINSAME DATENBANK ANLEGEN</div>
+      <p class="wmt-sub" style="margin:10px 0 16px;">Es ist noch kein gemeinsamer Speicher eingerichtet. Lege jetzt einen kostenlosen, anmeldefreien Speicher an (kvdb.io) – einmalig, dauert eine Sekunde.</p>
+      <button class="wmt-btn" id="wmt-setup-btn" style="width:100%;">Jetzt einrichten</button>
+      <div id="wmt-setup-result" style="margin-top:14px; font-family:'Space Mono',monospace; font-size:12px; text-align:left; display:none;">
+        <p style="color:var(--floodlight); margin-bottom:6px;">✓ Datenbank angelegt. ID:</p>
+        <div style="background:var(--night); border:1px solid var(--line); border-radius:8px; padding:10px; word-break:break-all; user-select:all;" id="wmt-setup-id"></div>
+        <p style="margin-top:10px; color:var(--muted); font-family:'Work Sans',sans-serif;">Trage diese ID im Quelltext bei <code>KVDB_BUCKET</code> ein und lade die Datei erneut bei htmlpub.com hoch — dann sehen alle Besucher dieselben Daten. Bis dahin funktioniert die Seite nur in diesem Browser.</p>
+        <button class="wmt-btn" id="wmt-setup-continue" style="width:100%; margin-top:10px;">Trotzdem weiter (nur dieser Browser)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wmt-inner" id="wmt-content" style="display:none;">
+    <div class="wmt-header">
+      <div class="wmt-eyebrow">Tippspiel</div>
+      <div class="wmt-title">WM TIPPRUNDE</div>
+      <div class="wmt-sub">Tipps abgeben, Ergebnisse eintragen, Sieger ermitteln</div>
+      <div class="wmt-ticker" id="wmt-ticker"><span class="dot"></span><span id="wmt-ticker-text">Lade Stand …</span></div>
+    </div>
+
+    <div class="wmt-name-row">
+      <label for="wmt-name-input">Dein Name:</label>
+      <input class="wmt-input" id="wmt-name-input" placeholder="z. B. Alex" maxlength="24" />
+    </div>
+
+    <div class="wmt-tabs">
+      <button class="wmt-tab active" data-tab="tips">Tipps abgeben</button>
+      <button class="wmt-tab" data-tab="results">Ergebnisse eintragen</button>
+      <button class="wmt-tab" data-tab="archive">Vergangene Spiele</button>
+      <button class="wmt-tab" data-tab="table">Tabelle</button>
+      <button class="wmt-tab" data-tab="matches">Spiele verwalten</button>
+    </div>
+
+    <div class="wmt-panel active" id="panel-tips"></div>
+    <div class="wmt-panel" id="panel-results"></div>
+    <div class="wmt-panel" id="panel-archive"></div>
+    <div class="wmt-panel" id="panel-table"></div>
+    <div class="wmt-panel" id="panel-matches"></div>
+
+    <div class="wmt-legend">
+      <span><b>5 Punkte</b> — exaktes Ergebnis</span>
+      <span><b>3 Punkte</b> — richtige Tordifferenz</span>
+      <span><b>2 Punkte</b> — richtige Tendenz</span>
+      <span><b>0 Punkte</b> — daneben</span>
+    </div>
+  </div>
+  <div class="wmt-toast" id="wmt-toast"></div>
+</div>
+
+<script>
+(function () {
+  const root = document.getElementById('wmt-root');
+  const $ = (sel, ctx) => (ctx || root).querySelector(sel);
+  const $$ = (sel, ctx) => Array.from((ctx || root).querySelectorAll(sel));
+
+  let state = {
+    matches: [],   // {id, teamA, teamB, stage, kickoff, scoreA, scoreB}
+    tips: {},      // { username: { matchId: {a,b} } }
+    myName: ''
+  };
+
+  // Offizielle Daten der WM 2026 (Stand: 4. Juli 2026 – Achtelfinale steht bevor).
+  // Gruppenphase und Runde der letzten 32 sind abgeschlossen (Endergebnisse unten),
+  // die 8 Achtelfinal-Paarungen stehen fest und werden ohne Ergebnis angelegt.
+  const OFFICIAL_MATCHES_2026 = [
+    // Gruppe A
+    { id:'gA-1', teamA:'Mexiko', teamB:'Südafrika', stage:'Gruppe A', kickoff:'2026-06-11T18:00', scoreA:2, scoreB:0 },
+    { id:'gA-2', teamA:'Südkorea', teamB:'Tschechien', stage:'Gruppe A', kickoff:'2026-06-11T18:00', scoreA:2, scoreB:1 },
+    { id:'gA-3', teamA:'Tschechien', teamB:'Südafrika', stage:'Gruppe A', kickoff:'2026-06-18T18:00', scoreA:1, scoreB:1 },
+    { id:'gA-4', teamA:'Mexiko', teamB:'Südkorea', stage:'Gruppe A', kickoff:'2026-06-18T18:00', scoreA:1, scoreB:0 },
+    { id:'gA-5', teamA:'Mexiko', teamB:'Tschechien', stage:'Gruppe A', kickoff:'2026-06-24T18:00', scoreA:3, scoreB:0 },
+    { id:'gA-6', teamA:'Südafrika', teamB:'Südkorea', stage:'Gruppe A', kickoff:'2026-06-24T18:00', scoreA:1, scoreB:0 },
+    // Gruppe B
+    { id:'gB-1', teamA:'Kanada', teamB:'Bosnien-Herzegowina', stage:'Gruppe B', kickoff:'2026-06-12T18:00', scoreA:1, scoreB:1 },
+    { id:'gB-2', teamA:'Katar', teamB:'Schweiz', stage:'Gruppe B', kickoff:'2026-06-13T18:00', scoreA:1, scoreB:1 },
+    { id:'gB-3', teamA:'Schweiz', teamB:'Bosnien-Herzegowina', stage:'Gruppe B', kickoff:'2026-06-18T18:00', scoreA:4, scoreB:1 },
+    { id:'gB-4', teamA:'Kanada', teamB:'Katar', stage:'Gruppe B', kickoff:'2026-06-18T18:00', scoreA:6, scoreB:0 },
+    { id:'gB-5', teamA:'Schweiz', teamB:'Kanada', stage:'Gruppe B', kickoff:'2026-06-24T18:00', scoreA:2, scoreB:1 },
+    { id:'gB-6', teamA:'Bosnien-Herzegowina', teamB:'Katar', stage:'Gruppe B', kickoff:'2026-06-24T18:00', scoreA:3, scoreB:1 },
+    // Gruppe C
+    { id:'gC-1', teamA:'Brasilien', teamB:'Marokko', stage:'Gruppe C', kickoff:'2026-06-13T18:00', scoreA:1, scoreB:1 },
+    { id:'gC-2', teamA:'Schottland', teamB:'Haiti', stage:'Gruppe C', kickoff:'2026-06-13T18:00', scoreA:1, scoreB:0 },
+    { id:'gC-3', teamA:'Marokko', teamB:'Schottland', stage:'Gruppe C', kickoff:'2026-06-19T18:00', scoreA:1, scoreB:0 },
+    { id:'gC-4', teamA:'Brasilien', teamB:'Haiti', stage:'Gruppe C', kickoff:'2026-06-19T18:00', scoreA:3, scoreB:0 },
+    { id:'gC-5', teamA:'Brasilien', teamB:'Schottland', stage:'Gruppe C', kickoff:'2026-06-24T18:00', scoreA:3, scoreB:0 },
+    { id:'gC-6', teamA:'Marokko', teamB:'Haiti', stage:'Gruppe C', kickoff:'2026-06-24T18:00', scoreA:4, scoreB:2 },
+    // Gruppe D
+    { id:'gD-1', teamA:'USA', teamB:'Paraguay', stage:'Gruppe D', kickoff:'2026-06-12T18:00', scoreA:4, scoreB:1 },
+    { id:'gD-2', teamA:'Australien', teamB:'Türkei', stage:'Gruppe D', kickoff:'2026-06-13T18:00', scoreA:2, scoreB:0 },
+    { id:'gD-3', teamA:'USA', teamB:'Australien', stage:'Gruppe D', kickoff:'2026-06-19T15:00', scoreA:2, scoreB:0 },
+    { id:'gD-4', teamA:'Paraguay', teamB:'Türkei', stage:'Gruppe D', kickoff:'2026-06-19T18:00', scoreA:1, scoreB:0 },
+    { id:'gD-5', teamA:'Türkei', teamB:'USA', stage:'Gruppe D', kickoff:'2026-06-25T18:00', scoreA:3, scoreB:2 },
+    { id:'gD-6', teamA:'Paraguay', teamB:'Australien', stage:'Gruppe D', kickoff:'2026-06-25T18:00', scoreA:0, scoreB:0 },
+    // Gruppe E
+    { id:'gE-1', teamA:'Deutschland', teamB:'Curaçao', stage:'Gruppe E', kickoff:'2026-06-14T18:00', scoreA:7, scoreB:1 },
+    { id:'gE-2', teamA:'Elfenbeinküste', teamB:'Ecuador', stage:'Gruppe E', kickoff:'2026-06-14T18:00', scoreA:1, scoreB:0 },
+    { id:'gE-3', teamA:'Deutschland', teamB:'Elfenbeinküste', stage:'Gruppe E', kickoff:'2026-06-20T16:00', scoreA:2, scoreB:1 },
+    { id:'gE-4', teamA:'Ecuador', teamB:'Curaçao', stage:'Gruppe E', kickoff:'2026-06-20T18:00', scoreA:0, scoreB:0 },
+    { id:'gE-5', teamA:'Ecuador', teamB:'Deutschland', stage:'Gruppe E', kickoff:'2026-06-25T16:00', scoreA:2, scoreB:1 },
+    { id:'gE-6', teamA:'Curaçao', teamB:'Elfenbeinküste', stage:'Gruppe E', kickoff:'2026-06-25T16:00', scoreA:0, scoreB:2 },
+    // Gruppe F
+    { id:'gF-1', teamA:'Niederlande', teamB:'Japan', stage:'Gruppe F', kickoff:'2026-06-14T18:00', scoreA:2, scoreB:2 },
+    { id:'gF-2', teamA:'Schweden', teamB:'Tunesien', stage:'Gruppe F', kickoff:'2026-06-14T18:00', scoreA:5, scoreB:1 },
+    { id:'gF-3', teamA:'Niederlande', teamB:'Schweden', stage:'Gruppe F', kickoff:'2026-06-20T13:00', scoreA:5, scoreB:1 },
+    { id:'gF-4', teamA:'Japan', teamB:'Tunesien', stage:'Gruppe F', kickoff:'2026-06-20T18:00', scoreA:4, scoreB:0 },
+    { id:'gF-5', teamA:'Japan', teamB:'Schweden', stage:'Gruppe F', kickoff:'2026-06-25T19:00', scoreA:1, scoreB:1 },
+    { id:'gF-6', teamA:'Tunesien', teamB:'Niederlande', stage:'Gruppe F', kickoff:'2026-06-25T19:00', scoreA:1, scoreB:3 },
+    // Gruppe G
+    { id:'gG-1', teamA:'Belgien', teamB:'Ägypten', stage:'Gruppe G', kickoff:'2026-06-15T18:00', scoreA:1, scoreB:1 },
+    { id:'gG-2', teamA:'Iran', teamB:'Neuseeland', stage:'Gruppe G', kickoff:'2026-06-15T18:00', scoreA:2, scoreB:2 },
+    { id:'gG-3', teamA:'Belgien', teamB:'Iran', stage:'Gruppe G', kickoff:'2026-06-21T15:00', scoreA:0, scoreB:0 },
+    { id:'gG-4', teamA:'Ägypten', teamB:'Neuseeland', stage:'Gruppe G', kickoff:'2026-06-21T21:00', scoreA:3, scoreB:1 },
+    { id:'gG-5', teamA:'Ägypten', teamB:'Iran', stage:'Gruppe G', kickoff:'2026-06-26T23:00', scoreA:1, scoreB:1 },
+    { id:'gG-6', teamA:'Belgien', teamB:'Neuseeland', stage:'Gruppe G', kickoff:'2026-06-26T23:00', scoreA:5, scoreB:1 },
+    // Gruppe H
+    { id:'gH-1', teamA:'Spanien', teamB:'Kap Verde', stage:'Gruppe H', kickoff:'2026-06-15T18:00', scoreA:0, scoreB:0 },
+    { id:'gH-2', teamA:'Saudi-Arabien', teamB:'Uruguay', stage:'Gruppe H', kickoff:'2026-06-15T18:00', scoreA:1, scoreB:1 },
+    { id:'gH-3', teamA:'Spanien', teamB:'Saudi-Arabien', stage:'Gruppe H', kickoff:'2026-06-21T12:00', scoreA:4, scoreB:0 },
+    { id:'gH-4', teamA:'Uruguay', teamB:'Kap Verde', stage:'Gruppe H', kickoff:'2026-06-21T18:00', scoreA:2, scoreB:2 },
+    { id:'gH-5', teamA:'Kap Verde', teamB:'Saudi-Arabien', stage:'Gruppe H', kickoff:'2026-06-26T20:00', scoreA:0, scoreB:0 },
+    { id:'gH-6', teamA:'Uruguay', teamB:'Spanien', stage:'Gruppe H', kickoff:'2026-06-26T20:00', scoreA:0, scoreB:1 },
+    // Gruppe I
+    { id:'gI-1', teamA:'Frankreich', teamB:'Senegal', stage:'Gruppe I', kickoff:'2026-06-16T15:00', scoreA:3, scoreB:1 },
+    { id:'gI-2', teamA:'Norwegen', teamB:'Irak', stage:'Gruppe I', kickoff:'2026-06-16T18:00', scoreA:4, scoreB:1 },
+    { id:'gI-3', teamA:'Frankreich', teamB:'Irak', stage:'Gruppe I', kickoff:'2026-06-22T17:00', scoreA:3, scoreB:0 },
+    { id:'gI-4', teamA:'Norwegen', teamB:'Senegal', stage:'Gruppe I', kickoff:'2026-06-22T20:00', scoreA:3, scoreB:2 },
+    { id:'gI-5', teamA:'Frankreich', teamB:'Norwegen', stage:'Gruppe I', kickoff:'2026-06-26T15:00', scoreA:4, scoreB:1 },
+    { id:'gI-6', teamA:'Senegal', teamB:'Irak', stage:'Gruppe I', kickoff:'2026-06-26T15:00', scoreA:5, scoreB:0 },
+    // Gruppe J
+    { id:'gJ-1', teamA:'Argentinien', teamB:'Algerien', stage:'Gruppe J', kickoff:'2026-06-16T21:00', scoreA:3, scoreB:0 },
+    { id:'gJ-2', teamA:'Österreich', teamB:'Jordanien', stage:'Gruppe J', kickoff:'2026-06-17T00:00', scoreA:3, scoreB:1 },
+    { id:'gJ-3', teamA:'Argentinien', teamB:'Österreich', stage:'Gruppe J', kickoff:'2026-06-22T13:00', scoreA:1, scoreB:0 },
+    { id:'gJ-4', teamA:'Jordanien', teamB:'Algerien', stage:'Gruppe J', kickoff:'2026-06-22T23:00', scoreA:1, scoreB:2 },
+    { id:'gJ-5', teamA:'Algerien', teamB:'Österreich', stage:'Gruppe J', kickoff:'2026-06-27T22:00', scoreA:3, scoreB:3 },
+    { id:'gJ-6', teamA:'Jordanien', teamB:'Argentinien', stage:'Gruppe J', kickoff:'2026-06-27T22:00', scoreA:3, scoreB:3 },
+    // Gruppe K
+    { id:'gK-1', teamA:'Portugal', teamB:'DR Kongo', stage:'Gruppe K', kickoff:'2026-06-17T13:00', scoreA:1, scoreB:1 },
+    { id:'gK-2', teamA:'Kolumbien', teamB:'Usbekistan', stage:'Gruppe K', kickoff:'2026-06-17T22:00', scoreA:3, scoreB:1 },
+    { id:'gK-3', teamA:'Portugal', teamB:'Usbekistan', stage:'Gruppe K', kickoff:'2026-06-23T13:00', scoreA:5, scoreB:0 },
+    { id:'gK-4', teamA:'Kolumbien', teamB:'DR Kongo', stage:'Gruppe K', kickoff:'2026-06-23T22:00', scoreA:1, scoreB:0 },
+    { id:'gK-5', teamA:'Kolumbien', teamB:'Portugal', stage:'Gruppe K', kickoff:'2026-06-27T19:30', scoreA:0, scoreB:0 },
+    { id:'gK-6', teamA:'DR Kongo', teamB:'Usbekistan', stage:'Gruppe K', kickoff:'2026-06-27T19:30', scoreA:3, scoreB:1 },
+    // Gruppe L
+    { id:'gL-1', teamA:'England', teamB:'Kroatien', stage:'Gruppe L', kickoff:'2026-06-17T16:00', scoreA:4, scoreB:2 },
+    { id:'gL-2', teamA:'Ghana', teamB:'Panama', stage:'Gruppe L', kickoff:'2026-06-17T19:00', scoreA:1, scoreB:0 },
+    { id:'gL-3', teamA:'England', teamB:'Ghana', stage:'Gruppe L', kickoff:'2026-06-23T16:00', scoreA:0, scoreB:0 },
+    { id:'gL-4', teamA:'Kroatien', teamB:'Panama', stage:'Gruppe L', kickoff:'2026-06-23T19:00', scoreA:1, scoreB:0 },
+    { id:'gL-5', teamA:'Panama', teamB:'England', stage:'Gruppe L', kickoff:'2026-06-27T17:00', scoreA:0, scoreB:2 },
+    { id:'gL-6', teamA:'Kroatien', teamB:'Ghana', stage:'Gruppe L', kickoff:'2026-06-27T17:00', scoreA:2, scoreB:1 },
+    // Sechzehntelfinale (Runde der letzten 32)
+    { id:'r32-1', teamA:'Kanada', teamB:'Südafrika', stage:'Sechzehntelfinale', kickoff:'2026-06-28T15:00', scoreA:1, scoreB:0 },
+    { id:'r32-2', teamA:'Brasilien', teamB:'Japan', stage:'Sechzehntelfinale', kickoff:'2026-06-29T13:00', scoreA:2, scoreB:1 },
+    { id:'r32-3', teamA:'Deutschland', teamB:'Paraguay', stage:'Sechzehntelfinale – Paraguay im Elfmeterschießen weiter (4:3)', kickoff:'2026-06-29T16:30', scoreA:1, scoreB:1 },
+    { id:'r32-4', teamA:'Niederlande', teamB:'Marokko', stage:'Sechzehntelfinale – Marokko im Elfmeterschießen weiter (3:2)', kickoff:'2026-06-29T21:00', scoreA:1, scoreB:1 },
+    { id:'r32-5', teamA:'Norwegen', teamB:'Elfenbeinküste', stage:'Sechzehntelfinale', kickoff:'2026-06-30T13:00', scoreA:2, scoreB:1 },
+    { id:'r32-6', teamA:'Frankreich', teamB:'Schweden', stage:'Sechzehntelfinale', kickoff:'2026-06-30T17:00', scoreA:3, scoreB:0 },
+    { id:'r32-7', teamA:'Mexiko', teamB:'Ecuador', stage:'Sechzehntelfinale', kickoff:'2026-06-30T21:00', scoreA:2, scoreB:0 },
+    { id:'r32-8', teamA:'England', teamB:'DR Kongo', stage:'Sechzehntelfinale', kickoff:'2026-07-01T12:00', scoreA:2, scoreB:1 },
+    { id:'r32-9', teamA:'Belgien', teamB:'Senegal', stage:'Sechzehntelfinale (n.V.)', kickoff:'2026-07-01T16:00', scoreA:3, scoreB:2 },
+    { id:'r32-10', teamA:'USA', teamB:'Bosnien-Herzegowina', stage:'Sechzehntelfinale', kickoff:'2026-07-01T20:00', scoreA:2, scoreB:0 },
+    { id:'r32-11', teamA:'Spanien', teamB:'Österreich', stage:'Sechzehntelfinale', kickoff:'2026-07-02T15:00', scoreA:3, scoreB:0 },
+    { id:'r32-12', teamA:'Portugal', teamB:'Kroatien', stage:'Sechzehntelfinale', kickoff:'2026-07-02T19:00', scoreA:2, scoreB:1 },
+    { id:'r32-13', teamA:'Schweiz', teamB:'Algerien', stage:'Sechzehntelfinale', kickoff:'2026-07-02T23:00', scoreA:2, scoreB:0 },
+    { id:'r32-14', teamA:'Ägypten', teamB:'Australien', stage:'Sechzehntelfinale – Ägypten im Elfmeterschießen weiter (4:2)', kickoff:'2026-07-03T14:00', scoreA:1, scoreB:1 },
+    { id:'r32-15', teamA:'Argentinien', teamB:'Kap Verde', stage:'Sechzehntelfinale', kickoff:'2026-07-03T18:00', scoreA:3, scoreB:2 },
+    { id:'r32-16', teamA:'Kolumbien', teamB:'Ghana', stage:'Sechzehntelfinale', kickoff:'2026-07-03T21:30', scoreA:1, scoreB:0 },
+    // Achtelfinale (kommende Spiele, noch ohne Ergebnis)
+    { id:'r16-1', teamA:'Kanada', teamB:'Marokko', stage:'Achtelfinale', kickoff:'2026-07-04T13:00', scoreA:null, scoreB:null },
+    { id:'r16-2', teamA:'Paraguay', teamB:'Frankreich', stage:'Achtelfinale', kickoff:'2026-07-04T17:00', scoreA:null, scoreB:null },
+    { id:'r16-3', teamA:'Brasilien', teamB:'Norwegen', stage:'Achtelfinale', kickoff:'2026-07-05T16:00', scoreA:null, scoreB:null },
+    { id:'r16-4', teamA:'Mexiko', teamB:'England', stage:'Achtelfinale', kickoff:'2026-07-05T20:00', scoreA:null, scoreB:null },
+    { id:'r16-5', teamA:'Portugal', teamB:'Spanien', stage:'Achtelfinale', kickoff:'2026-07-06T15:00', scoreA:null, scoreB:null },
+    { id:'r16-6', teamA:'USA', teamB:'Belgien', stage:'Achtelfinale', kickoff:'2026-07-06T20:00', scoreA:null, scoreB:null },
+    { id:'r16-7', teamA:'Argentinien', teamB:'Ägypten', stage:'Achtelfinale', kickoff:'2026-07-07T12:00', scoreA:null, scoreB:null },
+    { id:'r16-8', teamA:'Schweiz', teamB:'Kolumbien', stage:'Achtelfinale', kickoff:'2026-07-07T16:00', scoreA:null, scoreB:null }
+  ];
+
+  function upsertOfficialMatches() {
+    let changed = false;
+    OFFICIAL_MATCHES_2026.forEach(official => {
+      const existing = state.matches.find(m => m.id === official.id);
+      if (!existing) {
+        state.matches.push({ ...official });
+        changed = true;
+      } else {
+        // Ergebnis nachtragen, sobald es feststeht — bereits gesetzte/abweichende Werte werden nicht überschrieben, wenn offiziell (noch) kein Ergebnis vorliegt.
+        if (official.scoreA != null && official.scoreB != null &&
+            (existing.scoreA !== official.scoreA || existing.scoreB !== official.scoreB)) {
+          existing.scoreA = official.scoreA;
+          existing.scoreB = official.scoreB;
+          changed = true;
+        }
+      }
+    });
+    return changed;
+  }
+
+  function toast(msg) {
+    const t = $('#wmt-toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toast._h);
+    toast._h = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function uid() { return 'm' + Math.random().toString(36).slice(2, 9); }
+
+  // ---------- GEMEINSAMER SPEICHER (kvdb.io, kostenlos, ohne Anmeldung) ----------
+  // Nach der Einrichtung hier die Bucket-ID eintragen, damit ALLE Besucher denselben Datensatz sehen.
+  // Beispiel: const KVDB_BUCKET = 'Fd55uogXyxYdnXJvnyN8Xo';
+  const KVDB_BUCKET = '';
+  const KVDB_BASE = 'https://kvdb.io';
+
+  function getBucketId() {
+    return KVDB_BUCKET || localStorage.getItem('wmt_bucket_id') || '';
+  }
+
+  async function createBucket() {
+    try {
+      const resp = await fetch(KVDB_BASE + '/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'email=wm-tippspiel@example.com'
+      });
+      const bodyText = (await resp.text()).trim();
+      if (!resp.ok) return { error: `Server antwortete mit Status ${resp.status}: ${bodyText || '(leer)'}` };
+      if (!bodyText) return { error: 'Server antwortete ohne Bucket-ID.' };
+      localStorage.setItem('wmt_bucket_id', bodyText);
+      return { id: bodyText };
+    } catch (e) {
+      return { error: 'Netzwerkfehler: ' + (e && e.message ? e.message : e) + ' — das passiert typischerweise, wenn die Seite lokal per "Datei öffnen" statt über eine echte https-Adresse läuft.' };
+    }
+  }
+
+  async function loadAll() {
+    const bucket = getBucketId();
+    try {
+      const [mResp, tResp] = await Promise.all([
+        fetch(`${KVDB_BASE}/${bucket}/matches`),
+        fetch(`${KVDB_BASE}/${bucket}/tips`)
+      ]);
+      const mText = mResp.ok ? await mResp.text() : '';
+      const tText = tResp.ok ? await tResp.text() : '';
+      state.matches = mText ? JSON.parse(mText) : [];
+      state.tips = tText ? JSON.parse(tText) : {};
+    } catch (e) {
+      state.matches = []; state.tips = {};
+      toast('Keine Verbindung zur Datenbank — bitte Internetverbindung prüfen');
+    }
+    state.myName = localStorage.getItem('wmt_my_name') || '';
+    $('#wmt-name-input').value = state.myName;
+
+    // WM 2026: offizielle Spiele automatisch anlegen bzw. Endergebnisse nachtragen.
+    if (upsertOfficialMatches()) {
+      await saveAll();
+    }
+
+    renderAll();
+  }
+
+  async function saveAll() {
+    const bucket = getBucketId();
+    try {
+      const [mResp, tResp] = await Promise.all([
+        fetch(`${KVDB_BASE}/${bucket}/matches`, { method: 'POST', body: JSON.stringify(state.matches) }),
+        fetch(`${KVDB_BASE}/${bucket}/tips`, { method: 'POST', body: JSON.stringify(state.tips) })
+      ]);
+      if (!mResp.ok || !tResp.ok) toast('Speichern fehlgeschlagen — bitte erneut versuchen');
+    } catch (e) { toast('Fehler beim Speichern — bitte Internetverbindung prüfen'); }
+  }
+
+  function saveMyName(name) {
+    try { localStorage.setItem('wmt_my_name', name); } catch (e) {}
+  }
+
+  function tendency(a, b) { return a > b ? 1 : (a < b ? -1 : 0); }
+
+  function pointsFor(pa, pb, ra, rb) {
+    if (ra == null || rb == null) return null;
+    if (pa === ra && pb === rb) return 5;
+    if ((pa - pb) === (ra - rb)) return 3;
+    if (tendency(pa, pb) === tendency(ra, rb)) return 2;
+    return 0;
+  }
+
+  function fmtDate(d) {
+    if (!d) return '';
+    try {
+      const dt = new Date(d);
+      return dt.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) + ' ' +
+             dt.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return d; }
+  }
+
+  function sortedMatches() {
+    return [...state.matches].sort((a, b) => (a.kickoff || '').localeCompare(b.kickoff || ''));
+  }
+
+  // ---------- TAB: TIPS ----------
+  function isPlayed(m) { return m.scoreA != null && m.scoreB != null; }
+
+  function renderTips() {
+    const panel = $('#panel-tips');
+    const name = state.myName.trim();
+    if (!name) {
+      panel.innerHTML = '<div class="wmt-empty">Gib oben deinen Namen ein, um Tipps abzugeben.</div>';
+      return;
+    }
+    const matches = sortedMatches().filter(m => !isPlayed(m));
+    if (state.matches.length === 0) {
+      panel.innerHTML = '<div class="wmt-empty">Noch keine Spiele angelegt. Unter „Spiele verwalten" das erste Spiel hinzufügen.</div>';
+      return;
+    }
+    if (matches.length === 0) {
+      panel.innerHTML = '<div class="wmt-empty">Für alle angelegten Spiele liegt bereits ein Ergebnis vor. Schau unter „Vergangene Spiele" vorbei.</div>';
+      return;
+    }
+    const myTips = state.tips[name] || {};
+    panel.innerHTML = matches.map(m => {
+      const t = myTips[m.id] || { a: '', b: '' };
+      return `
+        <div class="wmt-card">
+          <div class="wmt-match-row">
+            <div>
+              <div class="wmt-teams">
+                <span class="wmt-team">${escapeHtml(m.teamA)}</span>
+                <span class="wmt-vs">vs</span>
+                <span class="wmt-team away">${escapeHtml(m.teamB)}</span>
+              </div>
+              <div class="wmt-meta">${escapeHtml(m.stage || '')} ${m.kickoff ? '· ' + fmtDate(m.kickoff) : ''}</div>
+            </div>
+            <div class="wmt-score-entry">
+              <input class="wmt-digit" type="number" min="0" max="99" data-mid="${m.id}" data-side="a" value="${t.a}" />
+              <span class="wmt-colon">:</span>
+              <input class="wmt-digit" type="number" min="0" max="99" data-mid="${m.id}" data-side="b" value="${t.b}" />
+              <span class="wmt-badge">offen</span>
+            </div>
+          </div>
+        </div>`;
+    }).join('') + `<button class="wmt-btn" id="wmt-save-tips">Tipps speichern</button>`;
+
+    $('#wmt-save-tips').addEventListener('click', async () => {
+      const btn = $('#wmt-save-tips');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="wmt-spinner"></span>';
+      const name = state.myName.trim();
+      if (!name) { toast('Bitte zuerst Namen eingeben'); btn.disabled = false; btn.textContent = 'Tipps speichern'; return; }
+      const entries = $$('.wmt-digit', panel);
+      const userTips = state.tips[name] || {};
+      entries.forEach(inp => {
+        const mid = inp.dataset.mid, side = inp.dataset.side;
+        if (inp.disabled) return;
+        if (!userTips[mid]) userTips[mid] = { a: '', b: '' };
+        const val = inp.value === '' ? '' : Math.max(0, Math.min(99, parseInt(inp.value, 10) || 0));
+        userTips[mid][side] = val;
+      });
+      state.tips[name] = userTips;
+      await saveAll();
+      btn.disabled = false;
+      btn.textContent = 'Tipps speichern';
+      toast('Tipps gespeichert für ' + name);
+      renderTable();
+      renderTicker();
+    });
+  }
+
+  // ---------- TAB: MATCHES ----------
+  function renderMatches() {
+    const panel = $('#panel-matches');
+    const matches = sortedMatches();
+    panel.innerHTML = `
+      <div class="wmt-card">
+        <div class="wmt-form-grid">
+          <input class="wmt-input" id="wmt-new-teamA" placeholder="Heimteam" />
+          <input class="wmt-input" id="wmt-new-teamB" placeholder="Auswärtsteam" />
+          <input class="wmt-input" id="wmt-new-stage" placeholder="Runde (z. B. Gruppe A, Finale)" />
+          <input class="wmt-input" id="wmt-new-kickoff" type="datetime-local" />
+        </div>
+        <button class="wmt-btn" id="wmt-add-match">Spiel hinzufügen</button>
+        <button class="wmt-btn ghost" id="wmt-resync-official" style="margin-left:8px;">WM-2026-Daten aktualisieren</button>
+      </div>
+      ${matches.length === 0 ? '<div class="wmt-empty">Noch keine Spiele. Leg oben das erste an.</div>' :
+        matches.map(m => `
+          <div class="wmt-card">
+            <div class="wmt-match-row">
+              <div>
+                <div class="wmt-teams">
+                  <span class="wmt-team">${escapeHtml(m.teamA)}</span>
+                  <span class="wmt-vs">vs</span>
+                  <span class="wmt-team away">${escapeHtml(m.teamB)}</span>
+                </div>
+                <div class="wmt-meta">${escapeHtml(m.stage || '')} ${m.kickoff ? '· ' + fmtDate(m.kickoff) : ''}</div>
+              </div>
+              <button class="wmt-remove" data-remove="${m.id}" title="Spiel löschen">✕</button>
+            </div>
+          </div>`).join('')}
+    `;
+
+    $('#wmt-add-match').addEventListener('click', async () => {
+      const teamA = $('#wmt-new-teamA').value.trim();
+      const teamB = $('#wmt-new-teamB').value.trim();
+      const stage = $('#wmt-new-stage').value.trim();
+      const kickoff = $('#wmt-new-kickoff').value;
+      if (!teamA || !teamB) { toast('Bitte beide Teams eintragen'); return; }
+      state.matches.push({ id: uid(), teamA, teamB, stage, kickoff, scoreA: null, scoreB: null });
+      await saveAll();
+      toast('Spiel hinzugefügt');
+      renderMatches();
+      renderTips();
+      renderResults();
+      renderArchive();
+    });
+
+    $('#wmt-resync-official').addEventListener('click', async () => {
+      const btn = $('#wmt-resync-official');
+      btn.disabled = true;
+      const changed = upsertOfficialMatches();
+      if (changed) {
+        await saveAll();
+        toast('WM-2026-Spiele & Ergebnisse aktualisiert');
+      } else {
+        toast('Bereits aktuell');
+      }
+      btn.disabled = false;
+      renderMatches(); renderTips(); renderResults(); renderArchive(); renderTable(); renderTicker();
+    });
+
+    $$('[data-remove]', panel).forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.remove;
+        state.matches = state.matches.filter(m => m.id !== id);
+        Object.keys(state.tips).forEach(u => { delete (state.tips[u] || {})[id]; });
+        await saveAll();
+        toast('Spiel gelöscht');
+        renderMatches(); renderTips(); renderResults(); renderArchive(); renderTable(); renderTicker();
+      });
+    });
+  }
+
+  // ---------- TAB: RESULTS ----------
+  function renderResults() {
+    const panel = $('#panel-results');
+    const matches = sortedMatches().filter(m => !isPlayed(m));
+    if (state.matches.length === 0) {
+      panel.innerHTML = '<div class="wmt-empty">Noch keine Spiele angelegt.</div>';
+      return;
+    }
+    if (matches.length === 0) {
+      panel.innerHTML = '<div class="wmt-empty">Für alle Spiele liegt bereits ein Ergebnis vor. Korrekturen sind unter „Vergangene Spiele" möglich.</div>';
+      return;
+    }
+    panel.innerHTML = matches.map(m => `
+      <div class="wmt-card">
+        <div class="wmt-match-row">
+          <div>
+            <div class="wmt-teams">
+              <span class="wmt-team">${escapeHtml(m.teamA)}</span>
+              <span class="wmt-vs">vs</span>
+              <span class="wmt-team away">${escapeHtml(m.teamB)}</span>
+            </div>
+            <div class="wmt-meta">${escapeHtml(m.stage || '')} ${m.kickoff ? '· ' + fmtDate(m.kickoff) : ''}</div>
+          </div>
+          <div class="wmt-score-entry">
+            <input class="wmt-digit" type="number" min="0" max="99" data-rmid="${m.id}" data-rside="a" value="" />
+            <span class="wmt-colon">:</span>
+            <input class="wmt-digit" type="number" min="0" max="99" data-rmid="${m.id}" data-rside="b" value="" />
+            <span class="wmt-badge live">ausstehend</span>
+          </div>
+        </div>
+      </div>`).join('') + `<button class="wmt-btn" id="wmt-save-results">Ergebnisse speichern</button>`;
+
+    $('#wmt-save-results').addEventListener('click', async () => {
+      const btn = $('#wmt-save-results');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="wmt-spinner"></span>';
+      $$('.wmt-digit', panel).forEach(inp => {
+        const m = state.matches.find(mm => mm.id === inp.dataset.rmid);
+        if (!m || inp.value === '') return;
+        const val = Math.max(0, Math.min(99, parseInt(inp.value, 10) || 0));
+        if (inp.dataset.rside === 'a') m.scoreA = val; else m.scoreB = val;
+      });
+      await saveAll();
+      btn.disabled = false;
+      btn.textContent = 'Ergebnisse speichern';
+      toast('Ergebnisse gespeichert');
+      renderResults(); renderTips(); renderArchive(); renderTable(); renderTicker();
+    });
+  }
+
+  // ---------- TAB: ARCHIVE (vergangene Spiele) ----------
+  function renderArchive() {
+    const panel = $('#panel-archive');
+    const matches = sortedMatches().filter(isPlayed).reverse();
+    if (matches.length === 0) {
+      panel.innerHTML = '<div class="wmt-empty">Es liegen noch keine Ergebnisse vor.</div>';
+      return;
+    }
+    let lastStage = null;
+    const cards = matches.map(m => {
+      const heading = m.stage !== lastStage ? `<div class="wmt-stage-heading">${escapeHtml(m.stage || '')}</div>` : '';
+      lastStage = m.stage;
+      const tipRows = Object.keys(state.tips)
+        .map(u => {
+          const t = (state.tips[u] || {})[m.id];
+          if (!t || t.a === '' || t.b === '' || t.a == null || t.b == null) return null;
+          const p = pointsFor(Number(t.a), Number(t.b), m.scoreA, m.scoreB);
+          return { u, a: t.a, b: t.b, p };
+        })
+        .filter(Boolean)
+        .sort((x, y) => y.p - x.p);
+      const tipsHtml = tipRows.length ? `
+        <div class="wmt-tips-mini">
+          ${tipRows.map(r => `<div class="row"><b>${escapeHtml(r.u)}</b><span>${r.a}:${r.b} <span class="pts">+${r.p}</span></span></div>`).join('')}
+        </div>` : '';
+      return `${heading}
+        <div class="wmt-card">
+          <div class="wmt-match-row">
+            <div>
+              <div class="wmt-teams">
+                <span class="wmt-team">${escapeHtml(m.teamA)}</span>
+                <span class="wmt-vs">vs</span>
+                <span class="wmt-team away">${escapeHtml(m.teamB)}</span>
+              </div>
+              <div class="wmt-meta">${m.kickoff ? fmtDate(m.kickoff) : ''}</div>
+            </div>
+            <div class="wmt-score-entry">
+              <input class="wmt-digit" type="number" min="0" max="99" data-amid="${m.id}" data-aside="a" value="${m.scoreA}" />
+              <span class="wmt-colon">:</span>
+              <input class="wmt-digit" type="number" min="0" max="99" data-amid="${m.id}" data-aside="b" value="${m.scoreB}" />
+              <span class="wmt-badge done">final</span>
+            </div>
+          </div>
+          ${tipsHtml}
+        </div>`;
+    }).join('');
+    panel.innerHTML = cards + `<button class="wmt-btn ghost" id="wmt-save-archive" style="margin-top:8px;">Korrekturen speichern</button>`;
+
+    $('#wmt-save-archive').addEventListener('click', async () => {
+      const btn = $('#wmt-save-archive');
+      btn.disabled = true;
+      let changed = false;
+      $$('.wmt-digit', panel).forEach(inp => {
+        const m = state.matches.find(mm => mm.id === inp.dataset.amid);
+        if (!m || inp.value === '') return;
+        const val = Math.max(0, Math.min(99, parseInt(inp.value, 10) || 0));
+        const key = inp.dataset.aside === 'a' ? 'scoreA' : 'scoreB';
+        if (m[key] !== val) { m[key] = val; changed = true; }
+      });
+      if (changed) {
+        await saveAll();
+        toast('Korrektur gespeichert');
+      } else {
+        toast('Keine Änderungen');
+      }
+      btn.disabled = false;
+      renderArchive(); renderTable(); renderTicker();
+    });
+  }
+
+  // ---------- TAB: TABLE ----------
+  function computeStandings() {
+    const users = Object.keys(state.tips);
+    const rows = users.map(u => {
+      let total = 0, played = 0;
+      state.matches.forEach(m => {
+        const t = (state.tips[u] || {})[m.id];
+        if (!t || t.a === '' || t.b === '' || t.a == null || t.b == null) return;
+        const p = pointsFor(Number(t.a), Number(t.b), m.scoreA, m.scoreB);
+        if (p != null) { total += p; played++; }
+      });
+      return { user: u, total, played };
+    });
+    rows.sort((a, b) => b.total - a.total || b.played - a.played);
+    return rows;
+  }
+
+  function renderTable() {
+    const panel = $('#panel-table');
+    const rows = computeStandings();
+    if (rows.length === 0) {
+      panel.innerHTML = '<div class="wmt-empty">Noch keine Tipps abgegeben.</div>';
+      return;
+    }
+    const topScore = rows[0].total;
+    panel.innerHTML = `
+      <table class="wmt-table">
+        <thead><tr><th>#</th><th>Name</th><th>Ausgewertete Spiele</th><th>Punkte</th></tr></thead>
+        <tbody>
+          ${rows.map((r, i) => `
+            <tr class="${r.total === topScore && topScore > 0 ? 'wmt-leader-row' : ''}">
+              <td class="wmt-rank">${i + 1}</td>
+              <td>${r.total === topScore && topScore > 0 ? '<span class="wmt-crown">★</span>' : ''}${escapeHtml(r.user)}</td>
+              <td>${r.played}</td>
+              <td>${r.total}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>`;
+  }
+
+  async function renderTicker() {
+    const rows = computeStandings();
+    const el = $('#wmt-ticker-text');
+    const total = state.matches.length;
+    const done = state.matches.filter(m => m.scoreA != null).length;
+    if (rows.length === 0 || rows[0].total === 0) {
+      el.textContent = `${done}/${total} Spiele final · Noch kein Punktestand`;
+    } else {
+      el.textContent = `${done}/${total} Spiele final · Aktuell vorne: ${rows[0].user} (${rows[0].total} Pkt.)`;
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function renderAll() {
+    renderTips(); renderMatches(); renderResults(); renderArchive(); renderTable(); renderTicker();
+  }
+
+  // Tabs
+  $$('.wmt-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $$('.wmt-tab').forEach(b => b.classList.remove('active'));
+      $$('.wmt-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      $('#panel-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Name input
+  let nameTimer;
+  $('#wmt-name-input').addEventListener('input', (e) => {
+    state.myName = e.target.value;
+    clearTimeout(nameTimer);
+    nameTimer = setTimeout(() => { saveMyName(state.myName); renderTips(); }, 400);
+  });
+
+  // ---------- PASSWORT-SCHUTZ ----------
+  // Passwort hier ändern. Wer es kennt, gibt es einmalig ein — danach merkt sich
+  // dieser Browser den Zugang.
+  const SITE_PASSWORD = 'WM2026';
+
+  function showGate() { $('#wmt-gate').style.display = 'flex'; }
+  function showContent() { $('#wmt-content').style.display = 'block'; }
+
+  async function initApp() {
+    const id = getBucketId();
+    if (!id) {
+      $('#wmt-setup').style.display = 'flex';
+      return;
+    }
+    await loadAll();
+    showContent();
+  }
+
+  function unlockGate() {
+    try { localStorage.setItem('wmt_gate_unlocked', 'yes'); } catch (e) {}
+    $('#wmt-gate').style.display = 'none';
+    initApp();
+  }
+
+  $('#wmt-gate-btn').addEventListener('click', () => {
+    const val = $('#wmt-gate-input').value;
+    if (val === SITE_PASSWORD) {
+      unlockGate();
+    } else {
+      $('#wmt-gate-error').textContent = 'Falsches Passwort — bitte erneut versuchen.';
+    }
+  });
+  $('#wmt-gate-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') $('#wmt-gate-btn').click();
+  });
+
+  // ---------- EINMALIGE EINRICHTUNG DER GEMEINSAMEN DATENBANK ----------
+  $('#wmt-setup-btn').addEventListener('click', async () => {
+    const btn = $('#wmt-setup-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="wmt-spinner"></span>';
+    const result = await createBucket();
+    btn.disabled = false;
+    btn.textContent = 'Jetzt einrichten';
+    if (!result || result.error) {
+      $('#wmt-gate-error').textContent = '';
+      let err = document.getElementById('wmt-setup-error');
+      if (!err) {
+        err = document.createElement('div');
+        err.id = 'wmt-setup-error';
+        err.style.cssText = 'color:var(--scoreboard); font-size:12px; margin-top:10px; text-align:left; font-family:"Space Mono",monospace;';
+        btn.insertAdjacentElement('afterend', err);
+      }
+      err.textContent = (result && result.error) || 'Unbekannter Fehler.';
+      return;
+    }
+    $('#wmt-setup-id').textContent = result.id;
+    $('#wmt-setup-result').style.display = 'block';
+    btn.style.display = 'none';
+  });
+
+  $('#wmt-setup-continue').addEventListener('click', async () => {
+    $('#wmt-setup').style.display = 'none';
+    await loadAll();
+    showContent();
+  });
+
+  if (localStorage.getItem('wmt_gate_unlocked') === 'yes') {
+    $('#wmt-gate').style.display = 'none';
+    initApp();
+  } else {
+    showGate();
+  }
+})();
+</script>
